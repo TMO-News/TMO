@@ -142,6 +142,16 @@ Notes:
 - This copy uses `<base href="https://cdn.jsdelivr.net/gh/Ale7208/geometry-dash-wasm/">`, so bundled external WASM/data/assets are loaded from **CDN.jsdelivr.net** unless your copy embeds them. Internet access is required; no separate local `.wasm` or `.data` files are included. Google Analytics is present in the source and can be removed if unwanted.
 - **No testing was performed for this addition.**
 
+### GUST
+
+- Source page added: `downloads/gust.html`
+- Secret menu entry added: **GUST**
+- Category: **Arcade**
+- Menu `iframeSrc`: `./downloads/gust.html`
+- Copied from local Downloads `GUST.html` as `gust.html`
+- Bundled page title: **GUST Browser**
+- **No testing or bug fixing performed.**
+
 ### Demolition Derby (existing secret-arcade game, repaired)
 
 - App `iframeSrc` changed to `./games/demolition-derby-crash-racing-fixed2.html`
@@ -221,7 +231,7 @@ Required `ExtendedGameId` additions if patching the original AI Studio/Vite sour
 | 'stunt-cars'
 ```
 
-**Secret-menu count changed from 13 to 21.** The list includes existing games: **Retro Bowl College**, **Football Bros**, **Basket Random**, **Super Liquid Soccer**, **Polytrack**, **Drive Mad**, **Demolition Derby**, **Tag**, **Five Nights at Freddy's**, **Papa's Pizzeria**, **Scoop Hunter**, **Leak Sweeper**, **Edition 2048**, plus the eight games above.
+**Secret-menu count changed from 13 to 27.** The list includes existing games: **Retro Bowl College**, **Football Bros**, **Basket Random**, **Super Liquid Soccer**, **Polytrack**, **Drive Mad**, **Demolition Derby**, **Tag**, **Five Nights at Freddy's**, **Papa's Pizzeria**, **Scoop Hunter**, **Leak Sweeper**, **Edition 2048**, plus the fourteen games above.
 
 Removed from secret arcade:
 
