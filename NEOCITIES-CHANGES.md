@@ -144,11 +144,11 @@ Notes:
 
 ### GUST
 
-- Source page added: `downloads/gust.html`
+- Source page added: `downloads/GUST.html`
 - Secret menu entry added: **GUST**
 - Category: **Arcade**
-- Menu `iframeSrc`: `./downloads/gust.html`
-- Copied from local Downloads `GUST.html` as `gust.html`
+- Menu `iframeSrc`: `./downloads/GUST.html`
+- Copied from local Downloads `GUST.html` as `GUST.html`
 - Bundled page title: **GUST Browser**
 - **No testing or bug fixing performed.**
 
