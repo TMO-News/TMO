@@ -32,23 +32,35 @@ Error generating stack: `+e.message+`
 <script>
 (function(){
   try{ if(sessionStorage.getItem('metro_unlocked')==='1') return; }catch(e){}
+  var PASSWORD='Outinthesix2026';
   var overlay=document.createElement('div');
   overlay.id='metro-lock-screen';
-  overlay.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#111827;color:#f9fafb;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,sans-serif;padding:24px;';
-  overlay.innerHTML='<div style="max-width:360px;width:100%;text-align:center;"><h1 style="font-size:28px;margin:0 0 8px;">Site unavailable</h1><p style="color:#d1d5db;margin:0 0 18px;">This site is private.</p><input id="metro-lock-input" type="password" placeholder="Password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px solid #4b5563;background:#1f2937;color:#fff;font-size:16px;"><button id="metro-lock-btn" type="button" style="width:100%;margin-top:10px;padding:12px;border:0;border-radius:8px;background:#991b1b;color:#fff;font-size:16px;font-weight:600;cursor:pointer;">Unlock</button><p id="metro-lock-error" style="color:#fca5a5;min-height:20px;margin:10px 0 0;"></p></div>';
+  overlay.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#fff;color:#202124;font-family:Arial,Helvetica,sans-serif;overflow:auto;';
+  overlay.innerHTML='<div style="max-width:600px;margin:16vh auto;padding:0 24px;"><div style="font-size:72px;line-height:1;color:#202124;margin:0 0 8px;">404.</div><h1 style="font-size:22px;font-weight:400;color:#202124;margin:0 0 12px;">This site can\'t be found</h1><p style="font-size:15px;line-height:1.6;color:#5f6368;margin:0;">The requested page was not found on this server. That\'s all we know.</p><p style="font-size:12px;color:#80868b;margin:36px 0 0;">ERR_NAME_NOT_RESOLVED</p></div>';
   function lockScroll(){document.documentElement.style.overflow='hidden';}
   function unlockScroll(){document.documentElement.style.overflow='';}
   lockScroll();
-  if(document.body){document.body.appendChild(overlay);}else{document.addEventListener('DOMContentLoaded',function(){lockScroll();document.body.appendChild(overlay);});return;}
-  var input=overlay.querySelector('#metro-lock-input'); var btn=overlay.querySelector('#metro-lock-btn'); var err=overlay.querySelector('#metro-lock-error');
-  function tryUnlock(){ if(input.value==='Outinthesix2026'){ try{sessionStorage.setItem('metro_unlocked','1');}catch(e){} unlockScroll(); overlay.remove(); } else { err.textContent='Incorrect password'; input.value=''; input.focus(); } }
-  btn.addEventListener('click',tryUnlock);
-  input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ tryUnlock(); }});
-  setTimeout(function(){try{input.focus();}catch(e){}},50);
+  if(document.body){document.body.appendChild(overlay);}else{document.addEventListener('DOMContentLoaded',function(){lockScroll();document.body.appendChild(overlay);});}
+  var buffer='';
+  function onKey(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    if(e.key==='Backspace'){ buffer=buffer.slice(0,-1); e.preventDefault(); return; }
+    if(e.key && e.key.length===1){
+      e.preventDefault();
+      buffer=(buffer+e.key).slice(-128);
+      if(buffer.endsWith(PASSWORD)){
+        try{sessionStorage.setItem('metro_unlocked','1');}catch(err){}
+        document.removeEventListener('keydown',onKey,true);
+        unlockScroll();
+        overlay.remove();
+      }
+    }
+  }
+  document.addEventListener('keydown',onKey,true);
 })();
 </script>
 
-    <div id="root"></div>
+<div id="root"></div>
   </body>
 </html>
 
