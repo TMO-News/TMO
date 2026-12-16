@@ -11,7 +11,26 @@ main{max-width:1200px;margin:0 auto;padding:24px}
 .card:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 8px 24px #0001}
 .card h2{font-size:17px;line-height:1.25;margin:0;overflow-wrap:anywhere} .card p{margin:0;color:var(--muted);font-size:12px;overflow-wrap:anywhere;line-height:1.4}
 .card .folder{margin-top:auto} .open{color:var(--accent);font-weight:700;font-size:13px} .hidden{display:none}
-</style></head><body><header><div class="top"><h1>All HTML Pages</h1><a class="home" href="index.html">← The Daily Fabrication</a></div></header><main><p id="count">14 HTML pages.</p><input id="search" type="search" placeholder="Search 14 HTML pages…"><div class="grid" id="grid">
+</style></head><body>
+<script>
+(function(){
+  try{ if(sessionStorage.getItem('metro_unlocked')==='1') return; }catch(e){}
+  var overlay=document.createElement('div');
+  overlay.id='metro-lock-screen';
+  overlay.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#111827;color:#f9fafb;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,sans-serif;padding:24px;';
+  overlay.innerHTML='<div style="max-width:360px;width:100%;text-align:center;"><h1 style="font-size:28px;margin:0 0 8px;">Site unavailable</h1><p style="color:#d1d5db;margin:0 0 18px;">This site is private.</p><input id="metro-lock-input" type="password" placeholder="Password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px solid #4b5563;background:#1f2937;color:#fff;font-size:16px;"><button id="metro-lock-btn" type="button" style="width:100%;margin-top:10px;padding:12px;border:0;border-radius:8px;background:#991b1b;color:#fff;font-size:16px;font-weight:600;cursor:pointer;">Unlock</button><p id="metro-lock-error" style="color:#fca5a5;min-height:20px;margin:10px 0 0;"></p></div>';
+  function lockScroll(){document.documentElement.style.overflow='hidden';}
+  function unlockScroll(){document.documentElement.style.overflow='';}
+  lockScroll();
+  if(document.body){document.body.appendChild(overlay);}else{document.addEventListener('DOMContentLoaded',function(){lockScroll();document.body.appendChild(overlay);});return;}
+  var input=overlay.querySelector('#metro-lock-input'); var btn=overlay.querySelector('#metro-lock-btn'); var err=overlay.querySelector('#metro-lock-error');
+  function tryUnlock(){ if(input.value==='Outinthesix2026'){ try{sessionStorage.setItem('metro_unlocked','1');}catch(e){} unlockScroll(); overlay.remove(); } else { err.textContent='Incorrect password'; input.value=''; input.focus(); } }
+  btn.addEventListener('click',tryUnlock);
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ tryUnlock(); }});
+  setTimeout(function(){try{input.focus();}catch(e){}},50);
+})();
+</script>
+<header><div class="top"><h1>All HTML Pages</h1><a class="home" href="index.html">← The Daily Fabrication</a></div></header><main><p id="count">14 HTML pages.</p><input id="search" type="search" placeholder="Search 14 HTML pages…"><div class="grid" id="grid">
 <a class="card" href="downloads/bitlife.html" data-search="bitlife bitlife.html downloads/bitlife.html" target="_blank" rel="noopener"><h2>BitLife</h2><p class="path">bitlife.html</p><p class="folder">Downloads</p><span class="open">Open HTML →</span></a>
 <a class="card" href="downloads/bloons-TD-5.html" data-search="bloons td 5 bloons-td-5.html downloads/bloons-td-5.html" target="_blank" rel="noopener"><h2>Bloons TD 5</h2><p class="path">bloons-TD-5.html</p><p class="folder">Downloads</p><span class="open">Open HTML →</span></a>
 <a class="card" href="downloads/eaglercraft-26.2-single-a07aaa7656796892.html" data-search="eaglercraft 26.2 eaglercraft-26.2-single-a07aaa7656796892.html downloads/eaglercraft-26.2-single-a07aaa7656796892.html" target="_blank" rel="noopener"><h2>Eaglercraft 26.2</h2><p class="path">eaglercraft-26.2-single-a07aaa7656796892.html</p><p class="folder">Downloads</p><span class="open">Open HTML →</span></a>
